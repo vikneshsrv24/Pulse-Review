@@ -1,0 +1,22 @@
+{
+  "hacker_news/splitwise": {
+    "collected": 394,
+    "unique": 392,
+    "kept": 134
+  },
+  "play_store/splitwise": {
+    "collected": 6008,
+    "unique": 5576,
+    "kept": 4803
+  },
+  "play_store/gpay": {
+    "collected": 30000,
+    "unique": 12963,
+    "kept": 3
+  },
+  "play_store/phonepe": {
+    "collected": 30000,
+    "unique": 12807,
+    "kept": 1
+  }
+}
