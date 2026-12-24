@@ -18,5 +18,15 @@
     "collected": 30000,
     "unique": 12807,
     "kept": 1
+  },
+  "article/general": {
+    "collected": 7,
+    "unique": 7,
+    "kept": 7
+  },
+  "article/splitwise": {
+    "collected": 4,
+    "unique": 4,
+    "kept": 4
   }
 }

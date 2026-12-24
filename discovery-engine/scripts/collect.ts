@@ -12,9 +12,11 @@ const APPS: { product: Product; play: string; ios: string; max: number }[] = [
   { product: "phonepe", play: "com.phonepe.app", ios: "1170055821", max: 15000 },
 ];
 
+// A mix on purpose: app videos draw comments about the app, everyday videos draw comments about people and money.
 const SEARCHES = [
-  "splitwise india", "split expenses with friends india", "flatmates expenses split india",
-  "goa trip expenses split friends", "google pay group split expense", "friends not paying back money india",
+  "how to use splitwise", "splitwise app review hindi", "google pay split expense group", "phonepe split bill",
+  "goa trip with friends expenses split", "flatmates sharing expenses bangalore",
+  "friends not returning money india", "udhaar paise wapas dost",
 ];
 
 const day = (d: string | number | Date) => new Date(d).toISOString().slice(0, 10);
@@ -95,13 +97,13 @@ async function youtube(): Promise<Item[]> {
   };
   const videos = new Map<string, string>();
   for (const q of SEARCHES) {
-    const r = await api("search", { part: "snippet", type: "video", regionCode: "IN", maxResults: "25", q });
+    const r = await api("search", { part: "snippet", type: "video", regionCode: "IN", maxResults: "10", q });
     for (const v of r.items) videos.set(v.id.videoId, v.snippet.title);
   }
   const out: Item[] = [];
   for (const [videoId, title] of videos) {
     let pageToken = "";
-    for (let p = 0; p < 3; p++) {
+    for (let p = 0; p < 2; p++) {
       let r;
       try {
         r = await api("commentThreads", { part: "snippet", videoId, maxResults: "100", textFormat: "plainText", ...(pageToken && { pageToken }) });

@@ -1,12 +1,16 @@
 // Step 2: remove duplicates, then keep only posts that could be about sharing an expense.
 // Writes data/items.jsonl, the counts at each step, and a random sample of what was thrown away,
 // so a person can check that the filter is not dropping useful posts.
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dedupe, passesGate } from "../lib/clean.ts";
 import type { Item } from "../lib/types.ts";
 
-const raw: Item[] = readdirSync("data/raw").filter((f) => f.endsWith(".jsonl"))
-  .flatMap((f) => readFileSync(`data/raw/${f}`, "utf8").trim().split("\n").map((l) => JSON.parse(l) as Item));
+const read = (f: string) => (existsSync(f) ? readFileSync(f, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l) as Item) : []);
+const raw: Item[] = [
+  ...readdirSync("data/raw").filter((f) => f.endsWith(".jsonl")).flatMap((f) => read(`data/raw/${f}`)),
+  ...read("data/articles.jsonl"), // short quotes picked by hand from public pages
+  ...read("data/pasted.jsonl"), // posts a person chose and pasted in
+];
 const unique = dedupe(raw);
 const kept = unique.filter(passesGate);
 const dropped = unique.filter((i) => !passesGate(i));

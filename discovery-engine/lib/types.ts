@@ -10,4 +10,5 @@ export type Item = {
   rating: number | null; // stores only
   text: string;
   url: string;
+  voice?: "user" | "writer"; // articles only: a person's own experience, or a writer or expert's view
 };
