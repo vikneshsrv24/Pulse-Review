@@ -8,6 +8,7 @@
     "test": "node --test lib/*.test.ts",
     "collect": "node scripts/collect.ts",
     "filter": "node scripts/filter.ts",
+    "golden": "node scripts/golden.ts",
     "paste": "node scripts/paste.ts"
   },
   "dependencies": {
