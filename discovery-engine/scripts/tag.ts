@@ -12,9 +12,9 @@ const OUT = "data/tags.jsonl";
 const done = new Set(lines<CheckedTag>(OUT).map((t) => t.id));
 const golden = new Set(lines<Item>("data/golden-items.jsonl").map((i) => i.id));
 const limit = Number(process.argv[2] ?? Infinity);
-// The hand-labelled posts go first, so agreement can be checked before the rest is paid for in quota.
+// The hand-labelled posts go first, so agreement can be checked before the rest is paid for in quota. Then newest first.
 const todo = lines<Item>("data/items.jsonl").filter((i) => !done.has(i.id))
-  .sort((a, b) => Number(golden.has(b.id)) - Number(golden.has(a.id))).slice(0, limit);
+  .sort((a, b) => Number(golden.has(b.id)) - Number(golden.has(a.id)) || b.date.localeCompare(a.date)).slice(0, limit);
 
 const SIZE = 20;
 let count = 0;
