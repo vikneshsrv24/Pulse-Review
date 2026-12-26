@@ -12,3 +12,20 @@ export type Item = {
   url: string;
   voice?: "user" | "writer"; // articles only: a person's own experience, or a writer or expert's view
 };
+
+// One step of the journey from "I paid" to "everyone has paid me back". SRV writes these in config/steps.json.
+export type Step = { key: string; name: string; meaning: string };
+
+// What the AI records for one post.
+export type Tag = {
+  id: string;
+  relevant: boolean; // says something about sharing or settling money between people
+  outcome: "settled" | "stuck" | "unclear";
+  step: string; // a step key, or "none"
+  reason: string; // what helped or got in the way, in a few plain words
+  group_type: string;
+  writer: "paid" | "owes" | "unclear";
+  quote: string; // copied word for word from the post
+  confidence: "high" | "medium" | "low";
+};
+export type CheckedTag = Tag & { problems: string[] };

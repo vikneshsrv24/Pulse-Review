@@ -6,9 +6,15 @@ Part 1 of the graduation project. It builds on Review Pulse (the Groww project i
 |---|---|---|
 | 1. Collect | `npm run collect` reads public posts about Splitwise, Google Pay and PhonePe | One person's story isn't enough |
 | 2. Filter | `npm run filter` removes duplicates and posts that aren't about shared expenses | Most payment-app reviews are about failed payments |
-| 3. Tag | Not built yet: the product decisions come first | So reasons can be counted |
-| 4. Compare | Not built yet | To choose one problem |
-| 5. Check | Not built yet | AI makes mistakes, so it is tested against hand labels |
+| 3. Tag | `npm run tag` asks Gemini whether settling worked, at which step it stopped and why | So reasons can be counted |
+| 4. Compare | `npm run publish-results` counts the tags and writes the file the website shows | To see which step loses the most people |
+| 5. Check | A person labels the 20 posts in `data/golden-items.jsonl`, and `lib/agreement.ts` compares | AI makes mistakes |
+
+The journey steps live in `config/steps.json`. Tagging refuses to start until they are filled in. The prompt is in `lib/prompt.ts`, and `lib/check.ts` corrects the AI's answers.
+
+## Website
+
+`npm run dev` shows it locally. On Vercel, set the root directory to `discovery-engine` and add `GEMINI_API_KEY`. Without a key the saved results still show.
 
 ## Limits to remember
 
