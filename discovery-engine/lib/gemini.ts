@@ -34,8 +34,8 @@ export async function askGemini(system: string, prompt: string, schema: object, 
 }
 
 // Tags one batch. Posts the AI skipped come back in `missing`; they are never filled in.
-export async function tagBatch(items: Pick<Item, "id" | "text">[], steps: Step[], retries = 3) {
-  const answer = (await askGemini(systemPrompt(steps), userPrompt(items), responseSchema(steps), retries)) as { results?: Partial<Tag>[] };
+export async function tagBatch(items: Pick<Item, "id" | "text">[], steps: Step[], retries = 3, countLimits = false) {
+  const answer = (await askGemini(systemPrompt(steps, countLimits), userPrompt(items), responseSchema(steps), retries)) as { results?: Partial<Tag>[] };
   const byId = new Map((answer.results ?? []).map((r) => [r.id, r]));
   const tags: CheckedTag[] = [];
   const missing: string[] = [];

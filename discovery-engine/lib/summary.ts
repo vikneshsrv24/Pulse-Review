@@ -38,10 +38,11 @@ export function summarise(items: Item[], tags: CheckedTag[], steps: Step[]) {
   return {
     tagged: rows.length,
     relevant: relevant.length,
+    pricingOnly: rows.filter((r) => !r.t.relevant && r.t.pricing).length,
     settled: count("settled"),
     stuck: stuck.length,
     unclear: count("unclear"),
-    quotesRemoved: tags.filter((t) => t.problems.includes("quote was not word for word")).length,
+    quotesRemoved: rows.filter(({ t }) => t.problems.includes("quote was not word for word")).length,
     journey,
   };
 }

@@ -9,7 +9,7 @@ import type { CheckedTag, Item, Step } from "./types.ts";
 const steps: Step[] = [{ key: "a", name: "First", meaning: "m1" }, { key: "b", name: "Second", meaning: "m2" }];
 const item = (id: string, rating: number | null = 1): Item =>
   ({ id, source: "play_store", product: "splitwise", date: "", rating, text: "My friends never pay  on time", url: "" });
-const good = { relevant: true, outcome: "stuck", step: "b", reason: "late", group_type: "friends", writer: "paid", quote: "never pay on time", confidence: "high" } as const;
+const good = { relevant: true, pricing: false, outcome: "stuck", step: "b", reason: "late", group_type: "friends", writer: "paid", quote: "never pay on time", confidence: "high" } as const;
 
 test("a sound answer passes unchanged", () => {
   const t = checkTag(good, item("1"), steps);

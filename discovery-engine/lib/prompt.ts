@@ -2,7 +2,13 @@ import type { Item, Step } from "./types.ts";
 
 export const GROUP_TYPES = ["trip", "flatmates", "couple", "family", "colleagues", "friends", "unclear"];
 
-export function systemPrompt(steps: Step[]): string {
+// Two rules were compared. By default a complaint about free limits is only counted as pricing. With countLimits,
+// a limit that stops people adding shared expenses counts as being stuck at "Split it".
+export function systemPrompt(steps: Step[], countLimits = false): string {
+  const adding = countLimits
+    ? `Being stopped from adding a shared expense by a daily limit, a waiting screen or an advert also counts as true:
+  outcome "stuck", step "split". Complaints only about the price or adverts in general stay false.`
+    : `A limit on how many expenses can be added also counts as false.`;
   return `You read public posts for a study of shared expenses in India. The study asks: once a shared expense
 is in an app, why is it settled within days in some groups and left open for months in others?
 
@@ -13,11 +19,16 @@ The journey, in order:
 ${steps.map((s, i) => `${i + 1}. ${s.key}: ${s.name}. ${s.meaning}`).join("\n")}
 
 For each post return:
-relevant: true only if the post says something concrete about sharing, tracking, asking for, paying or
-  recording money between people. False for plain praise or anger, login or advert complaints, failed shop
-  payments, bank loans, and price complaints that say nothing about how sharing works.
+relevant: true only if the post says something concrete about one of these: adding or dividing a shared expense
+  with other people, what someone owes or is owed, asking for money, paying it back, or recording that it was paid.
+  False for everything else, even when the app is about sharing: general praise ("best app for splitting bills"),
+  liking how it tracks spending, design, speed, notifications, login, refunds, and complaints about price,
+  subscriptions or adverts. ${adding}
+  A post with both counts as true only if the settling part stands on its own without the price complaint.
   When false, use outcome "unclear", step "none", reason "", group_type "unclear", writer "unclear", quote "".
-outcome: "settled" if the journey works for this person, "stuck" if something in it goes wrong, else "unclear".
+pricing: true if the post complains about price, subscriptions, adverts or limits in the free version, whether or not it is relevant.
+outcome: "settled" if the post shows adding, owing, paying back or recording working for real people, "stuck" if one of
+  them goes wrong, else "unclear". Liking the app, or asking for a new feature, is not proof that anything works: use "unclear".
   Good outcomes matter as much as bad ones: people who settle easily rarely write long posts, so do not miss them.
 step: the step the post is mostly about. For "stuck", the step where it goes wrong. "none" if no step fits. Do not force one.
 reason: what helped or got in the way, max 10 plain English words. "" if the post does not say.
@@ -37,6 +48,7 @@ export function responseSchema(steps: Step[]) {
   const properties = {
     id: { type: "STRING" },
     relevant: { type: "BOOLEAN" },
+    pricing: { type: "BOOLEAN" },
     outcome: list(["settled", "stuck", "unclear"]),
     step: list([...steps.map((s) => s.key), "none"]),
     reason: { type: "STRING" },

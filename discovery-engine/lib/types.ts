@@ -20,6 +20,7 @@ export type Step = { key: string; name: string; meaning: string };
 export type Tag = {
   id: string;
   relevant: boolean; // says something about sharing or settling money between people
+  pricing: boolean; // complains about price, adverts or free limits; counted apart from settling
   outcome: "settled" | "stuck" | "unclear";
   step: string; // a step key, or "none"
   reason: string; // what helped or got in the way, in a few plain words

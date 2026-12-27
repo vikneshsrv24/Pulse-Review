@@ -19,6 +19,7 @@ export function checkTag(raw: Partial<Tag>, item: Pick<Item, "id" | "text">, ste
   return {
     id: item.id,
     relevant,
+    pricing: raw.pricing === true,
     outcome: pick("outcome", raw.outcome, ["settled", "stuck", "unclear"] as const, "unclear"),
     step: pick("step", raw.step, [...steps.map((s) => s.key), "none"], "none"),
     reason: relevant ? String(raw.reason ?? "").trim() : "",

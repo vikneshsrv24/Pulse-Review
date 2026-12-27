@@ -10,6 +10,11 @@ Part 1 of the graduation project. It builds on Review Pulse (the Groww project i
 | 4. Compare | `npm run publish-results` counts the tags and writes the file the website shows | To see which step loses the most people |
 | 5. Check | A person labels the 20 posts in `data/golden-items.jsonl`, and `lib/agreement.ts` compares | AI makes mistakes |
 
+Two reports can be published from the same comments:
+
+- Report 1 (`npm run publish-results`) keeps complaints about price, adverts and free limits apart from settling.
+- Report 2 (`npm run tag -- limits`, then `npm run publish-results -- limits`) counts a free limit that stops people adding an expense as stuck at "Split it". It uses `data/golden-labels-report-2.jsonl`, where 6 of the 20 labels were changed after seeing the AI's answers, so its agreement score is not independent.
+
 The journey steps live in `config/steps.json`. Tagging refuses to start until they are filled in. The prompt is in `lib/prompt.ts`, and `lib/check.ts` corrects the AI's answers.
 
 ## Website
