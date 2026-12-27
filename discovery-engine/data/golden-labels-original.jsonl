@@ -1,0 +1,20 @@
+{"id": "play-492560ee-6bb3-4ccb-89d1-982084d070e7", "relevant": false, "outcome": "unclear", "reason": "Its about too many notifications", "step": "none", "sure": true}
+{"id": "play-eccbf4ce-1020-40be-a084-727c049d9c09", "relevant": false, "outcome": "unclear", "reason": "Its about flat account management of everything works manually.", "step": "none", "sure": true}
+{"id": "play-55b43cd0-90ad-41a4-a9a2-a01d17b0a0a0", "relevant": true, "outcome": "stuck", "reason": "The wording and internal categorization of the app makes confusion.", "step": "pay_back", "sure": true}
+{"id": "play-718317a4-d19f-4db5-a25b-a4f5b2b39b79", "relevant": true, "outcome": "stuck", "reason": "Easy to lose track of money", "step": "pay_back", "sure": false}
+{"id": "play-f3f2a346-84fd-420e-a106-5035b50af25d", "relevant": false, "outcome": "unclear", "reason": "Subscription annoys freemium loyal users", "step": "none", "sure": true}
+{"id": "play-e9d7be4b-95ca-48b1-85bb-eb57830dec5f", "relevant": false, "outcome": "unclear", "reason": "App Complaint regarding membership", "step": "none", "sure": true}
+{"id": "play-e6270875-0e5d-4eac-a00f-9bbe6a999708", "relevant": true, "outcome": "stuck", "reason": "Splitwise pay tends to hold users money inside splitwise wallet and only people with account logged in can do changes.", "step": "mark_paid", "sure": false}
+{"id": "play-6bccf8ce-e678-4fde-a0fc-70446d79bb09", "relevant": false, "outcome": "settled", "reason": "All good", "step": "none", "sure": true}
+{"id": "play-6cc297e2-8c08-4eeb-a2a3-25bfbe0a910c", "relevant": true, "outcome": "stuck", "reason": "the user wants to have settle up direction like prepaid feature", "step": "pay_back", "sure": false}
+{"id": "play-bf711398-3302-4601-9c80-2ff320c60127", "relevant": true, "outcome": "unclear", "reason": "The owe balance is not properly showing", "step": "mark_paid", "sure": false}
+{"id": "play-70cef727-04e5-43ad-985e-76379941b5f9", "relevant": false, "outcome": "unclear", "reason": "The app is saturated and nothing is easy or good enough to continue anymore.", "step": "none", "sure": true}
+{"id": "play-cd5eae3a-adfa-4319-bc60-93cb94671311", "relevant": true, "outcome": "stuck", "reason": "Making payments in right time is not possible.", "step": "pay_back", "sure": true}
+{"id": "play-a69945b7-d35f-4f7f-bfd2-7ed18b33628e", "relevant": true, "outcome": "stuck", "reason": "The money settlement is messed up. SSN is very necessary in all cases", "step": "pay_back", "sure": true}
+{"id": "play-e092009a-7bac-4a1e-ac86-05b0818ae5a8", "relevant": true, "outcome": "settled", "reason": "Right usage of the app", "step": "split", "sure": true}
+{"id": "play-7132a346-9582-4eb3-8c94-9c6e2b5aeb82", "relevant": false, "outcome": "unclear", "reason": "UX on mobile is not good", "step": "none", "sure": true}
+{"id": "play-ebf62249-ae2c-4116-81c2-4f3bf823cb06", "relevant": true, "outcome": "settled", "reason": "Easy to add expense and use it with group", "step": "split", "sure": true}
+{"id": "play-6b8e7dc6-6137-46a2-9a95-62ea80cafcff", "relevant": true, "outcome": "stuck", "reason": "multiple payment settlement is tedious", "step": "pay_back", "sure": true}
+{"id": "play-9614a333-4f5c-459f-ad27-2afc677c9f6a", "relevant": true, "outcome": "stuck", "reason": "In app payment recording feature is missing", "step": "pay_back", "sure": false}
+{"id": "play-e4723d55-322d-4e79-81bb-6f1e15694a04", "relevant": false, "outcome": "unclear", "reason": "freemium is so expensive with little value", "step": "none", "sure": true}
+{"id": "play-defb570b-17fb-4977-8f87-cb753aad4e66", "relevant": true, "outcome": "unclear", "reason": "Needs a middlemen to overview the entire transactions", "step": "none", "sure": true}
