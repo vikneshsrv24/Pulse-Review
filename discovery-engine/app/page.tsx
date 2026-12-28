@@ -10,7 +10,7 @@ type Results = {
   counts: Record<string, { collected: number; unique: number; kept: number }>;
   steps: Step[];
   limitsCounted: boolean;
-  summary: { since: string; recent: Summary; older: Summary } | null;
+  summary: { since: string; recent: Summary; older: Summary; india: Summary; indiaFrom: string } | null;
   check: Record<"first" | "second", Record<"relevant" | "outcome" | "step", { n: number; agree: number }>>;
   evidence: Quote[];
 };
@@ -26,12 +26,12 @@ const PRODUCTS: Record<string, string> = { splitwise: "Splitwise", gpay: "Google
 const MIN_FOR_WEIGHTS = 100;
 type Summary = ReturnType<typeof summarise>;
 
-function Journey({ s, title, limitsCounted }: { s: Summary; title: string; limitsCounted: boolean }) {
+function Journey({ s, title, limitsCounted, store }: { s: Summary; title: string; limitsCounted: boolean; store: string }) {
   const max = Math.max(1, ...s.journey.flatMap((j) => [j.settled, j.stuck]));
   return (
     <div className="stack">
       <h3 className="h-md">{title}</h3>
-      <p>Of {n(s.tagged)} Splitwise reviews on Google Play, {n(s.relevant)} say something concrete about settling. In {n(s.settled)} it works, in {n(s.stuck)} it gets stuck, and {n(s.unclear)} don’t say. Another {n(s.pricingOnly)} only complain about {limitsCounted ? "price or adverts" : "price, adverts or free limits"}, so they are counted here and not below.</p>
+      <p>Of {n(s.tagged)} Splitwise reviews on {store}, {n(s.relevant)} say something concrete about settling. In {n(s.settled)} it works, in {n(s.stuck)} it gets stuck, and {n(s.unclear)} don’t say. Another {n(s.pricingOnly)} only complain about {limitsCounted ? "price or adverts" : "price, adverts or free limits"}, so they are counted here and not below.</p>
       <div className="scroll">
         <table>
           <thead><tr><th>Step</th><th>Works <span className="key works" /></th><th>Stuck <span className="key stuck" /></th><th className="num">Share of stuck reviews</th><th className="num">Adjusted for star ratings</th></tr></thead>
@@ -42,7 +42,7 @@ function Journey({ s, title, limitsCounted }: { s: Summary; title: string; limit
                 <td><span className="bar works" style={{ width: `${(j.settled / max) * 100}px` }} /> {n(j.settled)}</td>
                 <td><span className="bar stuck" style={{ width: `${(j.stuck / max) * 100}px` }} /> {n(j.stuck)}</td>
                 <td className="num">{j.stuckShare}%</td>
-                <td className="num">{s.stuck < MIN_FOR_WEIGHTS ? "Too few" : `${j.stuckShareWeighted}%`}</td>
+                <td className="num">{store !== "Google Play" ? "Not used" : s.stuck < MIN_FOR_WEIGHTS ? "Too few" : `${j.stuckShareWeighted}%`}</td>
               </tr>
             ))}
           </tbody>
@@ -93,8 +93,9 @@ export default function Page() {
         ) : (
           <>
             <p>{r.limitsCounted ? "In this report, a free limit that stops people adding an expense counts as stuck at “Split it”." : "In this report, complaints about price, adverts and free limits are kept apart from settling problems."}</p>
-            <Journey limitsCounted={r.limitsCounted} s={s.recent} title={`Last 6 months (since ${s.since})`} />
-            <Journey limitsCounted={r.limitsCounted} s={s.older} title="Older reviews, which may describe problems already fixed" />
+            <Journey store="Google Play" limitsCounted={r.limitsCounted} s={s.recent} title={`Last 6 months (since ${s.since})`} />
+            <Journey store="the India App Store" limitsCounted={r.limitsCounted} s={s.india} title={`India only: App Store reviews since ${s.indiaFrom}`} />
+            <Journey store="Google Play" limitsCounted={r.limitsCounted} s={s.older} title="Older reviews, which may describe problems already fixed" />
             <p className="body-md dim">Unhappy people write more reviews. The last column counts each star rating at its real size on Google Play, so a step that only looks big because angry users write more will shrink. It needs at least {MIN_FOR_WEIGHTS} stuck reviews.</p>
             <p className="body-md dim">Reviews are written about the app, so they say little about “Wait and decide”, where a friend puts off paying or nobody asks. A low number there means reviews can’t see it, not that it doesn’t happen.</p>
           </>
@@ -134,7 +135,7 @@ export default function Page() {
         </div>
         <p className="body-md dim">The rules were changed after seeing the first try on these same 20 comments, so the second score is likely to flatter the AI.{r.limitsCounted && " Six of the person’s labels were also changed after seeing the AI’s answers, which flatters it more."}</p>
         <ul className="list">
-          <li>Google Play doesn’t show a reviewer’s country, so the reviews aren’t only from India.</li>
+          <li>Google Play doesn’t show a reviewer’s country, so those reviews aren’t only from India. The App Store reviews come from Apple’s India store, but iPhone users aren’t everyone in India.</li>
           <li>People who settle quickly rarely write about it. Interviews cover that gap better than reviews can.</li>
           <li>Posts and articles chosen by hand show that a reason exists, not how common it is, so they’re left out of the counts.</li>
         </ul>

@@ -1,4 +1,19 @@
 {
+  "app_store/splitwise": {
+    "collected": 500,
+    "unique": 498,
+    "kept": 455
+  },
+  "app_store/gpay": {
+    "collected": 500,
+    "unique": 455,
+    "kept": 0
+  },
+  "app_store/phonepe": {
+    "collected": 50,
+    "unique": 48,
+    "kept": 0
+  },
   "hacker_news/splitwise": {
     "collected": 394,
     "unique": 392,

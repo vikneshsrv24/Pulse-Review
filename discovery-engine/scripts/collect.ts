@@ -65,14 +65,19 @@ async function playStore(): Promise<Item[]> {
   return out;
 }
 
-// Apple's public feed for India: at most 500 reviews per app. It was empty for all three apps on 24 Dec 2026.
+// Apple's public feed for India: at most 500 reviews per app, all from the India store.
+// It sometimes answers with an empty page (all of them on 24 Dec 2026), so an empty page is tried again.
 async function appStore(): Promise<Item[]> {
   const out: Item[] = [];
   for (const app of APPS) {
     let got = 0;
     for (let page = 1; page <= 10; page++) {
-      const data = await json(`https://itunes.apple.com/in/rss/customerreviews/page=${page}/id=${app.ios}/sortby=mostrecent/json`);
-      const entries = [data?.feed?.entry ?? []].flat().filter((e) => e["im:rating"]);
+      let entries = [];
+      for (let attempt = 0; attempt < 3 && entries.length === 0; attempt++) {
+        if (attempt) await sleep(1000);
+        const data = await json(`https://itunes.apple.com/in/rss/customerreviews/page=${page}/id=${app.ios}/sortby=mostrecent/json`);
+        entries = [data?.feed?.entry ?? []].flat().filter((e) => e["im:rating"]);
+      }
       for (const e of entries) {
         out.push({
           id: `ios-${e.id.label}`, source: "app_store", product: app.product, date: day(e.updated.label),

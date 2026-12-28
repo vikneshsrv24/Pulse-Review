@@ -22,6 +22,9 @@ const splitwise = items.filter((i) => i.product === "splitwise" && i.source === 
 const summary = tags.length ? {
   since: SINCE,
   recent: summarise(splitwise.filter((i) => i.date >= SINCE), tags, steps),
+  // The India App Store. Apple only gives the newest 500, so all of them are used, not just the last 6 months.
+  india: summarise(items.filter((i) => i.product === "splitwise" && i.source === "app_store"), tags, steps),
+  indiaFrom: items.filter((i) => i.product === "splitwise" && i.source === "app_store").map((i) => i.date).sort()[0],
   older: summarise(splitwise.filter((i) => i.date < SINCE), tags, steps),
 } : null;
 
