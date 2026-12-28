@@ -1,0 +1,11 @@
+{
+  "owner": "SRV",
+  "steps": [
+    { "key": "pay_bill", "name": "Pay the bill", "meaning": "One person pays the full amount for the group." },
+    { "key": "split", "name": "Split it", "meaning": "Someone adds the expense, picks who was there and divides it. Includes missing members and other trouble adding it, but not price or limit complaints, which are counted separately." },
+    { "key": "see", "name": "See the share", "meaning": "Everyone is told and sees what they owe. Includes amounts that look wrong or are hard to understand." },
+    { "key": "wait", "name": "Wait and decide", "meaning": "The person who owes pays now or puts it off. The person who paid asks or stays quiet." },
+    { "key": "pay_back", "name": "Pay back", "meaning": "The money moves, inside the app or somewhere else. Includes trouble with the payment itself." },
+    { "key": "mark_paid", "name": "Mark as paid", "meaning": "The payment is recorded, by itself or by hand, so the expense closes. Includes paid expenses that still show as open." }
+  ]
+}
