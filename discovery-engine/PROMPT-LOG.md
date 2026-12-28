@@ -11,11 +11,19 @@ Agreement is on the same 20 hand-labelled comments: about settling / works or st
 
 The published review counts use version 2 tags with the version 3 code rule applied. The website's "Try it" box and the YouTube comments use version 3.
 
-## What the AI got wrong
+## What the AI got wrong, and who corrected it
 
-1. **It counted liking the app as settling.** It marked "easy to keep track" as "works". Tracking isn't settling, so the rule was tightened (version 2).
-2. **It didn't follow the limit rule every time.** The same comment got different answers on different runs. In Report 1, 4 of 52 recent "stuck" reviews and 103 of 410 older ones were really limit complaints. Code now moves them to pricing. Recent stuck reviews went from 52 to 48, and "Pay back" (16) moved ahead of "Split it" (15).
-3. **It places the step differently from the person.** This is still the weakest part. For example, the person put "settling up is not transparent" under Pay back and the AI put it under See the share. Read step numbers as a rough guide.
+"The person" is the project owner, who labelled the 20 comments and set the rules. "A check" means the AI assistant building the engine found it while testing.
+
+| Date | What the AI did | Who caught it | What changed |
+|---|---|---|---|
+| 26 Dec 2026 | Picked 20 comments to label from any year | The person: old complaints may already be fixed | Picked again from the last 6 months, with dates. Recent reviews became the main result and older ones are shown apart. |
+| 27 Dec 2026 | Counted praise, design and price complaints as being about settling (13 of 20 agreed) | The person's labels showed it, and the person chose the strict rule | New rules, 16 of 20 agreed |
+| 27 Dec 2026 | Marked "easy to keep track" as "works", though tracking isn't settling | A check of the answers against the person's labels | The rules now say that liking the app proves nothing |
+| 28 Dec 2026 | Broke the strict rule on some limit complaints, and gave different answers on different runs | A check, while adding YouTube comments | Code now applies the rule. Recent stuck reviews went from 52 to 48, and older ones from 410 to 307. "Pay back" (16) moved ahead of "Split it" (15). |
+| 28 Dec 2026 | Suggested counting free limits as stuck at "Split it" | The person compared both reports and rejected it, on the assistant's recommendation | Report 1 is the main report |
+
+**Not fixed:** the AI and the person often choose different steps (9 of 20 agreed). For example, the person put "settling up is not transparent" under Pay back and the AI put it under See the share. Read step numbers as a rough guide.
 
 ## Which report is the main one
 
