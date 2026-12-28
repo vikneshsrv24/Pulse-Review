@@ -17,6 +17,7 @@ const SEARCHES = [
   "how to use splitwise", "splitwise app review hindi", "google pay split expense group", "phonepe split bill",
   "goa trip with friends expenses split", "flatmates sharing expenses bangalore",
   "friends not returning money india", "udhaar paise wapas dost",
+  "splitwise india", "splitwise alternative india", "trip expense management with friends india",
 ];
 
 const day = (d: string | number | Date) => new Date(d).toISOString().slice(0, 10);

@@ -19,6 +19,26 @@
     "unique": 12807,
     "kept": 1
   },
+  "youtube/general": {
+    "collected": 1494,
+    "unique": 1256,
+    "kept": 16
+  },
+  "youtube/splitwise": {
+    "collected": 182,
+    "unique": 154,
+    "kept": 13
+  },
+  "youtube/gpay": {
+    "collected": 13,
+    "unique": 11,
+    "kept": 0
+  },
+  "youtube/phonepe": {
+    "collected": 54,
+    "unique": 53,
+    "kept": 2
+  },
   "article/general": {
     "collected": 7,
     "unique": 7,

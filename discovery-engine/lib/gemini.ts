@@ -1,4 +1,4 @@
-import { checkTag } from "./check.ts";
+import { checkTag, limitsArePricing } from "./check.ts";
 import { responseSchema, systemPrompt, userPrompt } from "./prompt.ts";
 import type { CheckedTag, Item, Step, Tag } from "./types.ts";
 
@@ -41,7 +41,7 @@ export async function tagBatch(items: Pick<Item, "id" | "text">[], steps: Step[]
   const missing: string[] = [];
   for (const i of items) {
     const r = byId.get(i.id);
-    if (r) tags.push(checkTag(r, i, steps));
+    if (r) tags.push(countLimits ? checkTag(r, i, steps) : limitsArePricing(checkTag(r, i, steps)));
     else missing.push(i.id);
   }
   return { tags, missing };

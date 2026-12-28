@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { agreement } from "./agreement.ts";
-import { checkTag } from "./check.ts";
+import { checkTag, limitsArePricing } from "./check.ts";
 import { responseSchema, systemPrompt } from "./prompt.ts";
 import { summarise } from "./summary.ts";
 import type { CheckedTag, Item, Step } from "./types.ts";
@@ -37,4 +37,10 @@ test("summary counts only store reviews and weights by true star share", () => {
 });
 test("agreement beyond chance", () => {
   assert.deepEqual(agreement([["x", "x"], ["y", "y"], ["x", "y"], ["y", "y"]]), { n: 4, agree: 3, percent: 75, kappa: 0.5 });
+});
+test("a limit complaint counts as pricing, but a real adding problem stays", () => {
+  const limit = { ...good, id: "1", pricing: true, step: "split", reason: "daily expense limit", quote: "only 3 expenses per day", problems: [] } as CheckedTag;
+  assert.equal(limitsArePricing(limit).relevant, false);
+  assert.equal(limitsArePricing({ ...limit, reason: "cannot add members", quote: "it does not support members" }).relevant, true);
+  assert.equal(limitsArePricing({ ...limit, step: "pay_back" }).relevant, true);
 });

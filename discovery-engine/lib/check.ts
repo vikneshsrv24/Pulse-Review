@@ -30,3 +30,14 @@ export function checkTag(raw: Partial<Tag>, item: Pick<Item, "id" | "text">, ste
     problems,
   };
 }
+
+// The AI doesn't follow the "limits are pricing" rule every time: the same review can get a different answer on another
+// run. So the rule is applied here in code, and a limit complaint tagged as stuck at "Split it" is moved to pricing.
+const LIMIT = /limit|per day|a day|daily|more than \w+|subscri|premium|paywall|\bpro\b|free (?:version|tier|plan)|\bwait\b|\bads?\b|advert/i;
+export function limitsArePricing(t: CheckedTag): CheckedTag {
+  if (!(t.relevant && t.pricing && t.outcome === "stuck" && t.step === "split" && LIMIT.test(`${t.reason} ${t.quote}`))) return t;
+  return {
+    ...t, relevant: false, outcome: "unclear", step: "none", reason: "", group_type: "unclear", writer: "unclear", quote: "",
+    problems: [...t.problems, "limit complaint moved to pricing"],
+  };
+}

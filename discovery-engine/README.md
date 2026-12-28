@@ -25,7 +25,7 @@ The journey steps live in `config/steps.json`. Tagging refuses to start until th
 
 - Google Play doesn't say which country a review came from. So Play Store reviews are not India-only.
 - Apple's public review feed for India came back empty for all three apps on 24 Dec 2026, so there are no App Store reviews.
-- Reddit needs an approved API app. YouTube needs a free API key. Neither is collected yet.
+- Reddit needs an approved API app, so posts are pasted by hand. YouTube comments were collected on 28 Dec 2026: of 1,743, only 31 mentioned splitting, because most were about lending money to friends. Personal loans are left out.
 - Google Pay and PhonePe reviews are only the newest 30,000 each. Almost none mention splitting.
 - `data/raw/` stays on the collecting computer (19 MB). Run `npm run collect` to rebuild it. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 - `data/dropped-sample.jsonl` holds 100 filtered-out posts, for checking that the filter isn't losing useful ones.

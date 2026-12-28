@@ -1,6 +1,7 @@
 // Step 4: count the tags and write what the website shows. The website only gets what is in this file.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { agreement } from "../lib/agreement.ts";
+import { limitsArePricing } from "../lib/check.ts";
 import { summarise } from "../lib/summary.ts";
 import type { CheckedTag, Item, Step } from "../lib/types.ts";
 
@@ -10,7 +11,7 @@ const steps: Step[] = JSON.parse(readFileSync("config/steps.json", "utf8")).step
 // "limits" publishes the second report, where a free limit that stops people adding expenses counts as stuck at "Split it".
 const LIMITS = process.argv[2] === "limits";
 const reread = new Map(LIMITS ? lines<CheckedTag>("data/tags-limits-counted.jsonl").map((t) => [t.id, t]) : []);
-const apply = (list: CheckedTag[]) => list.map((t) => reread.get(t.id) ?? t);
+const apply = (list: CheckedTag[]) => list.map((t) => (LIMITS ? reread.get(t.id) ?? t : limitsArePricing(t)));
 const tags = apply(lines<CheckedTag>("data/tags.jsonl"));
 const byId = new Map(items.map((i) => [i.id, i]));
 const counts = JSON.parse(readFileSync("data/counts.json", "utf8")) as Record<string, { collected: number; unique: number; kept: number }>;
