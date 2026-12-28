@@ -10,7 +10,7 @@ type Results = {
   counts: Record<string, { collected: number; unique: number; kept: number }>;
   steps: Step[];
   limitsCounted: boolean;
-  summary: { since: string; recent: Summary; older: Summary; india: Summary; indiaFrom: string } | null;
+  summary: { since: string; blockedByLimits: number; recent: Summary; older: Summary; india: Summary; indiaFrom: string } | null;
   check: Record<"first" | "second", Record<"relevant" | "outcome" | "step", { n: number; agree: number }>>;
   evidence: Quote[];
 };
@@ -96,6 +96,7 @@ export default function Page() {
             <Journey store="Google Play" limitsCounted={r.limitsCounted} s={s.recent} title={`Last 6 months (since ${s.since})`} />
             <Journey store="the India App Store" limitsCounted={r.limitsCounted} s={s.india} title={`India only: App Store reviews since ${s.indiaFrom}`} />
             <Journey store="Google Play" limitsCounted={r.limitsCounted} s={s.older} title="Older reviews, which may describe problems already fixed" />
+            {!r.limitsCounted && <p><strong>Side finding:</strong> in the last 6 months, {n(s.blockedByLimits)} Google Play reviews say a free limit stopped them adding an expense. An expense that was never added can’t be one that stays open, so these are kept out of the tables.</p>}
             <p className="body-md dim">Unhappy people write more reviews. The last column counts each star rating at its real size on Google Play, so a step that only looks big because angry users write more will shrink. It needs at least {MIN_FOR_WEIGHTS} stuck reviews.</p>
             <p className="body-md dim">Reviews are written about the app, so they say little about “Wait and decide”, where a friend puts off paying or nobody asks. A low number there means reviews can’t see it, not that it doesn’t happen.</p>
           </>

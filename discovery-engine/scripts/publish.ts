@@ -10,7 +10,7 @@ const items = lines<Item>("data/items.jsonl");
 const steps: Step[] = JSON.parse(readFileSync("config/steps.json", "utf8")).steps;
 // "limits" publishes the second report, where a free limit that stops people adding expenses counts as stuck at "Split it".
 const LIMITS = process.argv[2] === "limits";
-const reread = new Map(LIMITS ? lines<CheckedTag>("data/tags-limits-counted.jsonl").map((t) => [t.id, t]) : []);
+const reread = new Map(lines<CheckedTag>("data/tags-limits-counted.jsonl").map((t) => [t.id, t]));
 const apply = (list: CheckedTag[]) => list.map((t) => (LIMITS ? reread.get(t.id) ?? t : limitsArePricing(t)));
 const tags = apply(lines<CheckedTag>("data/tags.jsonl"));
 const byId = new Map(items.map((i) => [i.id, i]));
@@ -19,8 +19,14 @@ const counts = JSON.parse(readFileSync("data/counts.json", "utf8")) as Record<st
 // Recent reviews are the main result, because an old complaint may already be fixed. Older ones are shown apart.
 const SINCE = "2026-06-26";
 const splitwise = items.filter((i) => i.product === "splitwise" && i.source === "play_store");
+// Side finding in Report 1: how many recent reviews say a free limit stopped them adding an expense.
+const isBlocked = (t: CheckedTag) => t.relevant && t.outcome === "stuck" && t.step === "split";
+const strictIds = new Set(tags.filter((t) => !t.relevant).map((t) => t.id));
+const blocked = lines<CheckedTag>("data/tags.jsonl").map((t) => reread.get(t.id) ?? t).filter((t) => strictIds.has(t.id) && isBlocked(t));
+const blockedByLimits = splitwise.filter((i) => i.date >= SINCE && blocked.some((t) => t.id === i.id)).length;
 const summary = tags.length ? {
   since: SINCE,
+  blockedByLimits,
   recent: summarise(splitwise.filter((i) => i.date >= SINCE), tags, steps),
   // The India App Store. Apple only gives the newest 500, so all of them are used, not just the last 6 months.
   india: summarise(items.filter((i) => i.product === "splitwise" && i.source === "app_store"), tags, steps),

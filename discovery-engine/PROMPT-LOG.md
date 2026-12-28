@@ -16,3 +16,7 @@ The published review counts use version 2 tags with the version 3 code rule appl
 1. **It counted liking the app as settling.** It marked "easy to keep track" as "works". Tracking isn't settling, so the rule was tightened (version 2).
 2. **It didn't follow the limit rule every time.** The same comment got different answers on different runs. In Report 1, 4 of 52 recent "stuck" reviews and 103 of 410 older ones were really limit complaints. Code now moves them to pricing. Recent stuck reviews went from 52 to 48, and "Pay back" (16) moved ahead of "Split it" (15).
 3. **It places the step differently from the person.** This is still the weakest part. For example, the person put "settling up is not transparent" under Pay back and the AI put it under See the share. Read step numbers as a rough guide.
+
+## Which report is the main one
+
+On 28 Dec 2026 the person chose Report 1 (strict rule) over Report 2 (the AI's suggested changes). The goal is about expenses that were added but not settled, and a free limit stops an expense being added at all. Counting limits as a settling problem tripled the recent "stuck" reviews (48 to 151), and almost all the extra ones landed on "Split it", which hid the other steps. Limits are reported as a side finding instead.
